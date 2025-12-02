@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles */
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.font-serif {
+  font-family: 'Merriweather', serif;
+}
+
+/* Mermaid custom styling */
+.mermaid {
+  display: flex;
+  justify-content: center;
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* Print styles */
+@media print {
+  @page {
+    margin: 2cm;
+  }
+  body {
+    background: white;
+  }
+  nav, aside, button, .print\:hidden {
+    display: none !important;
+  }
+  main {
+    display: block !important;
+    overflow: visible !important;
+  }
+  textarea {
+    resize: none;
+    border: none;
+    overflow: hidden;
+    height: auto;
+  }
+}
+
+/* Animation utilities */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-from-bottom {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-in {
+  animation: fade-in 0.2s ease-out, slide-in-from-bottom 0.2s ease-out;
+}

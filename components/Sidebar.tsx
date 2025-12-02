@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { BookOpen, Search, PenTool, Edit3, LayoutTemplate, FileStack, Book, Upload, Loader2 } from 'lucide-react';
+import { BookOpen, Search, PenTool, Edit3, LayoutTemplate, FileStack, Book, Upload, Loader2, Bot, Sparkles } from 'lucide-react';
 import { AppMode } from '../types';
 import { extractTextFromPDF } from '../services/pdfService';
 
@@ -15,6 +15,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentMode, setMode, wordCount, onIm
   const [isLoadingPDF, setIsLoadingPDF] = useState(false);
 
   const navItems = [
+    { mode: AppMode.AGENT, label: 'Agente IA', icon: Bot, desc: 'Modo Autônomo', highlight: true },
     { mode: AppMode.DRAFTS, label: 'Rascunhos', icon: FileStack, desc: 'Organizar conteúdo existente' },
     { mode: AppMode.OUTLINE, label: 'Esboço', icon: LayoutTemplate, desc: 'Estrutura e Planejamento' },
     { mode: AppMode.CURATOR, label: 'Curador', icon: Search, desc: 'Pesquisa e Fatos' },
@@ -67,23 +68,35 @@ const Sidebar: React.FC<SidebarProps> = ({ currentMode, setMode, wordCount, onIm
       </div>
 
       <nav className="flex-1 py-6 space-y-2 px-3 overflow-y-auto">
-        {navItems.map((item) => (
-          <button
-            key={item.mode}
-            onClick={() => setMode(item.mode)}
-            className={`w-full flex items-center gap-3 px-3 py-3 rounded-xl transition-all duration-200 group ${
-              currentMode === item.mode
-                ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-900/20'
-                : 'hover:bg-slate-800 text-slate-400 hover:text-white'
-            }`}
-          >
-            <item.icon className={`w-5 h-5 ${currentMode === item.mode ? 'text-white' : 'text-slate-500 group-hover:text-white'}`} />
-            <div className="hidden lg:block text-left">
-              <div className="font-medium text-sm">{item.label}</div>
-              <div className="text-xs opacity-60 font-light">{item.desc}</div>
-            </div>
-          </button>
-        ))}
+        {navItems.map((item) => {
+          const isAgent = (item as any).highlight;
+          const isActive = currentMode === item.mode;
+          
+          return (
+            <button
+              key={item.mode}
+              onClick={() => setMode(item.mode)}
+              className={`w-full flex items-center gap-3 px-3 py-3 rounded-xl transition-all duration-200 group relative ${
+                isActive
+                  ? isAgent 
+                    ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-purple-900/30'
+                    : 'bg-indigo-600 text-white shadow-lg shadow-indigo-900/20'
+                  : isAgent
+                    ? 'hover:bg-gradient-to-r hover:from-indigo-600/20 hover:to-purple-600/20 text-indigo-400 hover:text-white border border-indigo-500/30'
+                    : 'hover:bg-slate-800 text-slate-400 hover:text-white'
+              }`}
+            >
+              {isAgent && !isActive && (
+                <Sparkles size={10} className="absolute top-1 right-1 text-purple-400 animate-pulse" />
+              )}
+              <item.icon className={`w-5 h-5 ${isActive ? 'text-white' : isAgent ? 'text-indigo-400 group-hover:text-white' : 'text-slate-500 group-hover:text-white'}`} />
+              <div className="hidden lg:block text-left">
+                <div className="font-medium text-sm">{item.label}</div>
+                <div className="text-xs opacity-60 font-light">{item.desc}</div>
+              </div>
+            </button>
+          );
+        })}
       </nav>
       
       {/* Import Section */}

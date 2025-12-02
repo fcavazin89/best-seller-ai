@@ -4,7 +4,7 @@ import { getSystemInstruction } from '../utils/prompts';
 
 // Initialize the client
 // IMPORTANT: Access process.env.API_KEY directly in the constructor
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_API_KEY });
 
 export const createChatSession = (mode: AppMode) => {
   const systemInstruction = getSystemInstruction(mode);

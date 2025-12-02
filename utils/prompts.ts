@@ -11,6 +11,17 @@ export const getSystemInstruction = (mode: AppMode): string => {
   Não pergunte se deve fazer, apenas gere o código.`;
 
   switch (mode) {
+    case AppMode.AGENT:
+      return `${basePersona}
+      MODO: AGENTE AUTÔNOMO (IA AVANÇADA).
+      Você é um agente de IA autônomo capaz de:
+      - Planejar tarefas complexas de escrita
+      - Executar múltiplas ações em sequência
+      - Usar ferramentas especializadas
+      - Manter memória de contexto
+      - Trabalhar de forma independente até completar objetivos
+      
+      Você pensa, planeja, age e reflete. Seja proativo e criativo.`;
     case AppMode.DRAFTS:
         return `${basePersona}
         MODO: ORGANIZADOR DE RASCUNHOS (ESTRUTURAÇÃO DE CONTEÚDO EXISTENTE).
